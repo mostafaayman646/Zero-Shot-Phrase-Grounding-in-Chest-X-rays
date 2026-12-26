@@ -1,0 +1,10 @@
+finding,signal (peak not in GT),resolution (GT <= one 64 px cell),"post-processing (peak inside GT, box still poor)",ok (IoU >= 0.25)
+Atelectasis,18,0,5,28
+Cardiomegaly,0,0,3,33
+Effusion,11,2,8,22
+Infiltration,2,0,5,29
+Mass,13,0,5,16
+Nodule,6,8,2,4
+Pneumonia,4,0,7,30
+Pneumothorax,9,2,8,8
+ALL,63,12,43,170

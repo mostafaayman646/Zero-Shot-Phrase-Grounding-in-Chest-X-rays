@@ -1,0 +1,359 @@
+{
+  "calibration_maps_sha256": "997e1b3b9ee308aa7afa42d4485ce71120a6cb000c344161a029d0e016af0d21",
+  "calibration_mean_iou": 0.31379839414478167,
+  "config": {
+    "lam": 0.0,
+    "mode": "tau",
+    "param": 0.75,
+    "param_by_finding": {
+      "Atelectasis": 0.8,
+      "Cardiomegaly": 0.45,
+      "Effusion": 0.65,
+      "Infiltration": 0.75,
+      "Mass": 0.7,
+      "Nodule": 0.75,
+      "Pneumonia": 0.7,
+      "Pneumothorax": 0.6
+    },
+    "region": "largest",
+    "sigma": 0.0,
+    "wording": "there_is"
+  },
+  "ensembles": {
+    "ens3": [
+      "there_is",
+      "name",
+      "template"
+    ]
+  },
+  "frozen_at": "2026-12-24 20:34:25",
+  "frozen_on": {
+    "n_pairs": 288,
+    "n_patients": 217,
+    "split": "calibration",
+    "test_set_used_for_selection": false
+  },
+  "grid": 37,
+  "map_route": "A_batch",
+  "metrics": "IoU with the best-matching expert box (empty prediction = 0), pointing game, CNR; patient-level bootstrap, 1000 draws",
+  "model": "Deepnoid/RadZero (zero-shot, no training here)",
+  "postprocessing_unchanged": {
+    "connectivity": 8,
+    "eps": 1e-08,
+    "min_component_area_px": 1024,
+    "normalisation": "S' = (S - Smin) / (Smax - Smin + eps)"
+  },
+  "protocol_version": "radzero_standalone_v1",
+  "selection": {
+    "adopt_rule": "ci",
+    "cv_folds": 5,
+    "lambda_grid": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "order": [
+      "smoothing",
+      "box rule",
+      "prompt wording",
+      "reference subtraction",
+      "per-finding parameter (CV)"
+    ],
+    "tau_grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "topk_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ]
+  },
+  "split": {
+    "cal_frac": 0.3,
+    "counts": {
+      "cal_images": 258,
+      "cal_pairs": 288,
+      "cal_patients": 217,
+      "test_images": 622,
+      "test_pairs": 696
+    },
+    "seed": 42
+  },
+  "stage_log": {
+    "1_smoothing": [
+      {
+        "adopted": true,
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "detail": "tau=0.75",
+        "gain_vs_incumbent": 0.0,
+        "macro_iou": 0.2588633734972385,
+        "mean_iou": 0.27397922297052857,
+        "option": "sigma=0.0"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.012879105496913871,
+        "ci95_low": -0.007385917548050587,
+        "detail": "tau=0.75",
+        "gain_vs_incumbent": 0.0026249788021133645,
+        "macro_iou": 0.2598986390712021,
+        "mean_iou": 0.2766042017726419,
+        "option": "sigma=0.5"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.010222885854863542,
+        "ci95_low": -0.02262066254233601,
+        "detail": "tau=0.75",
+        "gain_vs_incumbent": -0.006169458689778081,
+        "macro_iou": 0.2505943107003686,
+        "mean_iou": 0.2678097642807505,
+        "option": "sigma=1.0"
+      }
+    ],
+    "2_box_rule": [
+      {
+        "adopted": true,
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "detail": "tau=0.75",
+        "gain_vs_incumbent": 0.0,
+        "macro_iou": 0.2588633734972385,
+        "mean_iou": 0.27397922297052857,
+        "option": "largest/tau"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.007036130313672108,
+        "ci95_low": -0.031036244809979876,
+        "detail": "top-k=0.05",
+        "gain_vs_incumbent": -0.011753864162428566,
+        "macro_iou": 0.24560606222052483,
+        "mean_iou": 0.2622253588081,
+        "option": "largest/topk"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.034551427074505724,
+        "ci95_low": -0.008894552907419391,
+        "detail": "tau=0.65",
+        "gain_vs_incumbent": 0.012661710583736253,
+        "macro_iou": 0.2862230514509688,
+        "mean_iou": 0.2866409335542648,
+        "option": "peak/tau"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.01735468405294384,
+        "ci95_low": -0.023740691705115217,
+        "detail": "top-k=0.05",
+        "gain_vs_incumbent": -0.0038607996369882072,
+        "macro_iou": 0.26780957512355974,
+        "mean_iou": 0.27011842333354036,
+        "option": "peak/topk"
+      }
+    ],
+    "3_wording": [
+      {
+        "adopted": true,
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "detail": "param=0.75",
+        "gain_vs_incumbent": 0.0,
+        "macro_iou": 0.2588633734972385,
+        "mean_iou": 0.27397922297052857,
+        "option": "there_is"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.0029105083067582347,
+        "ci95_low": -0.03349230009539553,
+        "detail": "param=0.75",
+        "gain_vs_incumbent": -0.015821479357205744,
+        "macro_iou": 0.2420355486828516,
+        "mean_iou": 0.25815774361332283,
+        "option": "name"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.019771504326470714,
+        "ci95_low": -0.013363240059925783,
+        "detail": "param=0.7",
+        "gain_vs_incumbent": 0.0019121590428686076,
+        "macro_iou": 0.26141197620772316,
+        "mean_iou": 0.2758913820133972,
+        "option": "template"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.019586720279136098,
+        "ci95_low": -0.0020098649063050645,
+        "detail": "param=0.75",
+        "gain_vs_incumbent": 0.008424667308803232,
+        "macro_iou": 0.27198766540585184,
+        "mean_iou": 0.28240389027933177,
+        "option": "ens3"
+      }
+    ],
+    "4_reference": [
+      {
+        "adopted": true,
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "detail": "param=0.75",
+        "gain_vs_incumbent": 0.0,
+        "macro_iou": 0.2588633734972385,
+        "mean_iou": 0.27397922297052857,
+        "option": "lambda=0.0"
+      },
+      {
+        "adopted": false,
+        "ci95_high": 0.016626033540358777,
+        "ci95_low": -0.02094774770048462,
+        "detail": "param=0.65",
+        "gain_vs_incumbent": -0.001864392384517051,
+        "macro_iou": 0.26234904725682756,
+        "mean_iou": 0.2721148305860115,
+        "option": "lambda=0.5"
+      },
+      {
+        "adopted": false,
+        "ci95_high": -0.018340130225219117,
+        "ci95_low": -0.06737167719786832,
+        "detail": "param=0.7",
+        "gain_vs_incumbent": -0.043094715411965065,
+        "macro_iou": 0.2221943738417332,
+        "mean_iou": 0.23088450755856352,
+        "option": "lambda=1.0"
+      }
+    ],
+    "5_per_finding_cv": [
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Atelectasis",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.8
+      },
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Cardiomegaly",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.45
+      },
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Effusion",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.65
+      },
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Infiltration",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.75
+      },
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Mass",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.7
+      },
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Nodule",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.75
+      },
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Pneumonia",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.7
+      },
+      {
+        "adopted": true,
+        "cv_ci_high": 0.040003083847803544,
+        "cv_ci_low": 0.008981299946529528,
+        "cv_gain": 0.02454487938678486,
+        "index": "Pneumothorax",
+        "param_global": 0.75,
+        "param_per_finding_full_cal": 0.6
+      }
+    ]
+  },
+  "wordings": {
+    "name": {
+      "Atelectasis": "Atelectasis",
+      "Cardiomegaly": "Cardiomegaly",
+      "Effusion": "Effusion",
+      "Infiltration": "Infiltration",
+      "Mass": "Mass",
+      "Nodule": "Nodule",
+      "Pneumonia": "Pneumonia",
+      "Pneumothorax": "Pneumothorax"
+    },
+    "template": {
+      "Atelectasis": "Findings consistent with atelectasis",
+      "Cardiomegaly": "Findings consistent with cardiomegaly",
+      "Effusion": "Findings consistent with effusion",
+      "Infiltration": "Findings consistent with infiltration",
+      "Mass": "Findings consistent with mass",
+      "Nodule": "Findings consistent with nodule",
+      "Pneumonia": "Findings consistent with pneumonia",
+      "Pneumothorax": "Findings consistent with pneumothorax"
+    },
+    "there_is": {
+      "Atelectasis": "There is atelectasis",
+      "Cardiomegaly": "There is cardiomegaly",
+      "Effusion": "There is effusion",
+      "Infiltration": "There is infiltration",
+      "Mass": "There is mass",
+      "Nodule": "There is nodule",
+      "Pneumonia": "There is pneumonia",
+      "Pneumothorax": "There is pneumothorax"
+    }
+  }
+}

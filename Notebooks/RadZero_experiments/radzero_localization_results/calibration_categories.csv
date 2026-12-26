@@ -1,0 +1,10 @@
+finding,localized,weak activation inside GT,highest activation outside GT,multiple unrelated regions,partial coverage of GT,covers GT and surroundings
+Atelectasis,0,0,24,18,0,9
+Cardiomegaly,25,0,0,4,5,2
+Effusion,0,0,15,22,1,5
+Infiltration,4,0,6,25,0,1
+Mass,6,1,14,13,0,0
+Nodule,0,0,9,11,0,0
+Pneumonia,4,0,8,27,1,1
+Pneumothorax,0,0,13,14,0,0
+ALL,39,1,89,134,7,18

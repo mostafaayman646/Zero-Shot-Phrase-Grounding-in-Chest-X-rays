@@ -1,0 +1,86 @@
+{
+  "per_finding": {
+    "Atelectasis": {
+      "alpha": 0,
+      "scale": 1.25,
+      "tau": 0.8,
+      "weights_rz_bio_gradcam": [
+        0.75,
+        0,
+        0.25
+      ]
+    },
+    "Cardiomegaly": {
+      "alpha": 0.5,
+      "scale": 1.1,
+      "tau": 0.5,
+      "weights_rz_bio_gradcam": [
+        0.75,
+        0,
+        0.25
+      ]
+    },
+    "Effusion": {
+      "alpha": 0.5,
+      "scale": 1.1,
+      "tau": 0.5,
+      "weights_rz_bio_gradcam": [
+        0.75,
+        0,
+        0.25
+      ]
+    },
+    "Infiltration": {
+      "alpha": 0,
+      "scale": 1.1,
+      "tau": 0.75,
+      "weights_rz_bio_gradcam": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Mass": {
+      "alpha": 0,
+      "scale": 1.25,
+      "tau": 0.75,
+      "weights_rz_bio_gradcam": [
+        0.75,
+        0,
+        0.25
+      ]
+    },
+    "Nodule": {
+      "alpha": 0,
+      "scale": 1.25,
+      "tau": 0.8,
+      "weights_rz_bio_gradcam": [
+        0.75,
+        0,
+        0.25
+      ]
+    },
+    "Pneumonia": {
+      "alpha": 0,
+      "scale": 1.25,
+      "tau": 0.75,
+      "weights_rz_bio_gradcam": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Pneumothorax": {
+      "alpha": 1,
+      "scale": 1.1,
+      "tau": 0.5,
+      "weights_rz_bio_gradcam": [
+        0.75,
+        0,
+        0.25
+      ]
+    }
+  },
+  "post_hoc": true,
+  "variant": "E prior + ensemble + resizing"
+}
